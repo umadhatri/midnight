@@ -1,0 +1,28 @@
+pragma language_version 0.23;
+
+export ledger lastSpendingRatio: Uint<64>;
+export ledger lastRevenueVerified: Boolean;
+export ledger lastReservesVerified: Boolean;
+
+export circuit proveSpendingRatio(compliantAmount: Uint<64>, totalAmount: Uint<64>, minRatioPct: Uint<64>): Boolean {
+  assert(totalAmount > 0, "Total amount must be greater than zero");
+  const isCompliant = (compliantAmount * 100) >= (minRatioPct * totalAmount);
+  assert(isCompliant, "Spending ratio does not meet required compliance threshold");
+  lastSpendingRatio = disclose(minRatioPct);
+  return disclose(isCompliant);
+}
+
+export circuit proveRevenueRange(revenue: Uint<64>, minRev: Uint<64>, maxRev: Uint<64>): Boolean {
+  assert(maxRev >= minRev, "Maximum revenue bound must be greater than or equal to minimum bound");
+  const inRange = revenue >= minRev && revenue <= maxRev;
+  assert(inRange, "Revenue is outside the required compliance bounds");
+  lastRevenueVerified = disclose(inRange);
+  return disclose(inRange);
+}
+
+export circuit proveReserves(reserves: Uint<64>, minReserves: Uint<64>): Boolean {
+  const isSufficient = reserves >= minReserves;
+  assert(isSufficient, "Cash reserves are below required minimum threshold");
+  lastReservesVerified = disclose(isSufficient);
+  return disclose(isSufficient);
+}

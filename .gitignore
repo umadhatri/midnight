@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js Build Output
+.next/
+out/
+build/
+dist/
+
+# Midnight Network & State Storage
+midnight-level-db/
+financial-proof-*
+hello-world-*
+private-state-*
+level-db-*
+
+# Logs & Temporary Files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vitest/
+
+# Environment Variables & Private Seeds
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.preprod
+.env.preview
+*.seed
+*.mnemonic
+
+# OS / Editor Files
+.DS_Store
+*.pem
+.vscode/
+.idea/
+*.suo
+*.user

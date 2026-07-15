@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "file": "index.js",
+  "sourceRoot": "../../../../",
+  "sources": ["contracts/financial-proof.compact"],
+  "names": [],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;EAAA;;;;;;;;;;MAMA,AAAA,kBAMC;;;;;cANiC,iBAAyB;cAAE,aAAqB;cAAE,aAAqB;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;yCAAvE,iBAAyB,+BAAE,aAAqB,+BAAE,aAAqB;;;;;;;;;oDAAvE,iBAAyB;oDAAE,aAAqB;oDAAE,aAAqB;;;OAMxG;MAED,AAAA,iBAMC;;;;;cANgC,SAAiB;cAAE,QAAgB;cAAE,QAAgB;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;yCAArD,SAAiB,+BAAE,QAAgB,+BAAE,QAAgB;;;;;;;;;mDAArD,SAAiB;mDAAE,QAAgB;mDAAE,QAAgB;;;OAMrF;MAED,AAAA,aAKC;;;;;cAL4B,UAAkB;cAAE,aAAqB;;;;;;;;;;;;;;;;;;;;;;;;;yCAAzC,UAAkB,+BAAE,aAAqB;;;;;;;;;+CAAzC,UAAkB;+CAAE,aAAqB;;;OAKrE;;;;;;;;;;;;GACA;EA5BD;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;IAEA;;;;;;;;;yEAA0C;IAC1C;;;;;;;;;yEAA2C;IAC3C;;;;;;;;;yEAA4C;;;;;;;GAwB3C;EAtBD,AAAA,qBAMC;;wBANiC,iBAAyB;wBAAE,aAAqB;wBAAE,aAAqB;;4BAChG,aAAW;;QACE,GAAsD;UAApE,aAAoE,UAArD,iBAAe;2BAAhB,GAAsD,IAA1B,aAAW,GAAG,aAAW;4BAClE,aAAW;;IAClB;;;;;;;2HAA6B,aAAW;;yEAAvB;WACD,aAAW;GAC5B;EAED,AAAA,oBAMC,4BANgC,SAAiB,EAAE,QAAgB,EAAE,QAAgB;;4BAC7E,QAAM,IAAI,QAAM;;UACjB,SAAgD,GAAtC,SAAO,IAAI,QAAM,IAAI,SAAO,IAAI,QAAM;4BAC/C,SAAO;;IACd;;;;;;;2HAA+B,SAAO;;yEAAnB;WACH,SAAO;GACxB;EAED,AAAA,gBAKC,4BAL4B,UAAkB,EAAE,aAAqB;UAC9D,cAAsC,GAAvB,UAAQ,IAAI,aAAW;4BACrC,cAAY;;IACnB;;;;;;;2HAAgC,cAAY;;yEAAxB;WACJ,cAAY;GAC7B;;;;;;;;;;;;;;;;IAzBD;qCAAA;;;;;;;;;;;0GAA0C;KAAA;IAC1C;qCAAA;;;;;;;;;;;0GAA2C;KAAA;IAC3C;qCAAA;;;;;;;;;;;0GAA4C;KAAA;;;;;;;;;;"
+}

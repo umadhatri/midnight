@@ -64,7 +64,7 @@ async function main() {
   const state = await syncWallet(logger, wallet.wallet, 600_000);
   const adapter = new DAppConnectorWalletAdapter(
     {
-      wallet: wallet.wallet,
+      wallet: wallet.wallet as any,
       unshieldedKeystore: wallet.unshieldedKeystore,
       zswapSecretKeys: (wallet as any).zswapSecretKeys,
       dustSecretKey: (wallet as any).dustSecretKey,

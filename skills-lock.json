@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "1am-wallet": {
+      "source": "Kali-Decoder/Midnight-skills",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/1am-wallet/SKILL.md",
+      "computedHash": "da65eb02ad986e8ebd6df84a3a06de2587cff03eb0dcd4dde9082a05ed6ebb69"
+    },
+    "compact": {
+      "source": "Kali-Decoder/Midnight-skills",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/compact/SKILL.md",
+      "computedHash": "955b398680dec50774b1feb02f7f3b44bb62d2d55c5070896030deca473f3cb8"
+    }
+  }
+}

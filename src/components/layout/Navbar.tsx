@@ -4,11 +4,11 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { ShieldCheck, ChevronDown, Building2, Landmark, LogOut, Lock, Sparkles, Activity } from 'lucide-react';
+import { ShieldCheck, ChevronDown, Building2, Landmark, Lock, Sparkles, Wallet, ExternalLink } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
-  const { user, role, switchRole, openLoginModal } = useAuth();
+  const { user, role, switchRole, openLoginModal, walletAddress } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const navLinks = [
@@ -38,7 +38,7 @@ export const Navbar: React.FC = () => {
               <span className="font-extrabold text-lg text-white tracking-tight font-sans">
                 Privacy<span className="text-emerald-400">Verified</span>
               </span>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/20 shadow-sm flex items-center gap-1">
+              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/20 shadow-sm flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                 Compact 0.23
               </span>
@@ -83,14 +83,29 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Active Role Control & Persona Quick Switcher */}
+        {/* Active Role & 1AM Wallet Connection Pill */}
         <div className="flex items-center gap-3">
           <div className="relative">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 text-xs transition shadow-lg hover:shadow-emerald-500/5"
+              className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 text-xs transition shadow-lg hover:shadow-emerald-500/10"
             >
-              {role === 'fintech_officer' && (
+              {walletAddress ? (
+                <div className="flex items-center gap-2">
+                  <div className="p-1.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <Wallet className="w-4 h-4" />
+                  </div>
+                  <div className="text-left">
+                    <div className="flex items-center gap-1.5">
+                      <span className="block font-bold text-white leading-none">1AM Extension</span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    </div>
+                    <span className="text-[10px] text-emerald-400 font-mono font-bold leading-tight">
+                      {walletAddress.slice(0, 10)}...{walletAddress.slice(-4)}
+                    </span>
+                  </div>
+                </div>
+              ) : role === 'fintech_officer' ? (
                 <div className="flex items-center gap-2">
                   <div className="p-1 rounded-lg bg-blue-500/20 text-blue-400">
                     <Building2 className="w-3.5 h-3.5" />
@@ -100,9 +115,7 @@ export const Navbar: React.FC = () => {
                     <span className="text-[10px] text-blue-400 font-medium">Fintech Officer</span>
                   </div>
                 </div>
-              )}
-
-              {role === 'regulator_auditor' && (
+              ) : role === 'regulator_auditor' ? (
                 <div className="flex items-center gap-2">
                   <div className="p-1 rounded-lg bg-emerald-500/20 text-emerald-400">
                     <Landmark className="w-3.5 h-3.5" />
@@ -112,9 +125,7 @@ export const Navbar: React.FC = () => {
                     <span className="text-[10px] text-emerald-400 font-medium">Regulator Auditor</span>
                   </div>
                 </div>
-              )}
-
-              {role === 'guest' && (
+              ) : (
                 <div className="flex items-center gap-2 text-slate-400">
                   <Lock className="w-3.5 h-3.5" />
                   <span className="font-semibold text-white">Select Persona</span>
@@ -124,25 +135,47 @@ export const Navbar: React.FC = () => {
               <ChevronDown className="w-3.5 h-3.5 text-slate-400 ml-1" />
             </button>
 
-            {/* Quick Persona Switcher Dropdown */}
+            {/* Quick Persona & Wallet Switcher Dropdown */}
             {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-2 z-50 animate-fadeIn backdrop-blur-xl">
+              <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-2 z-50 animate-fadeIn backdrop-blur-xl">
                 <div className="px-3.5 py-2.5 border-b border-slate-800 mb-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Active Session Role
-                  </p>
-                  <p className="text-xs font-bold text-white truncate">{user?.name || 'Guest User'}</p>
-                  <p className="text-[11px] text-slate-400 truncate">{user?.organization || 'No organization set'}</p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Connection</p>
+                    {walletAddress && (
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                        1AM Sponsored
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs font-bold text-white truncate mt-1">{user?.name || 'Guest User'}</p>
+                  <p className="text-[11px] text-slate-400 font-mono truncate">{walletAddress || user?.organization}</p>
                 </div>
 
                 <div className="space-y-1">
+                  <button
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      openLoginModal();
+                    }}
+                    className="w-full flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-emerald-600/20 to-teal-600/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:from-emerald-600/30 hover:to-teal-600/30 transition"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Wallet className="w-4 h-4 text-emerald-400" />
+                      <div className="text-left">
+                        <span className="block text-white">1AM Extension Options</span>
+                        <span className="text-[10px] text-emerald-400 font-medium">Reconnect or Switch Persona</span>
+                      </div>
+                    </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
+                  </button>
+
                   <button
                     onClick={() => {
                       switchRole('fintech_officer');
                       setDropdownOpen(false);
                     }}
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold transition ${
-                      role === 'fintech_officer'
+                      role === 'fintech_officer' && !walletAddress
                         ? 'bg-blue-600/20 border border-blue-500/30 text-blue-300 font-bold'
                         : 'text-slate-300 hover:bg-slate-800'
                     }`}
@@ -151,10 +184,9 @@ export const Navbar: React.FC = () => {
                       <Building2 className="w-4 h-4 text-blue-400" />
                       <div className="text-left">
                         <span className="block text-white">Fintech Officer View</span>
-                        <span className="text-[10px] text-slate-400 font-normal">Upload CSV & Run Circuits</span>
+                        <span className="text-[10px] text-slate-400 font-normal">PayCorp Global Issuer</span>
                       </div>
                     </div>
-                    {role === 'fintech_officer' && <span className="w-2 h-2 rounded-full bg-blue-400" />}
                   </button>
 
                   <button
@@ -172,21 +204,9 @@ export const Navbar: React.FC = () => {
                       <Landmark className="w-4 h-4 text-emerald-400" />
                       <div className="text-left">
                         <span className="block text-white">Regulator Audit View</span>
-                        <span className="text-[10px] text-slate-400 font-normal">Filing Inbox & Verification</span>
+                        <span className="text-[10px] text-slate-400 font-normal">FinCEN Auditor</span>
                       </div>
                     </div>
-                    {role === 'regulator_auditor' && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      setDropdownOpen(false);
-                      openLoginModal();
-                    }}
-                    className="w-full flex items-center gap-2 p-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/80 transition border-t border-slate-800 mt-1"
-                  >
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span>Open Persona Preset Switcher</span>
                   </button>
                 </div>
               </div>

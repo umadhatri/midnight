@@ -1,25 +1,28 @@
 import { CompiledContract } from '@midnight-ntwrk/midnight-js-protocol/compact-js';
-import path from 'node:path';
-import { createRequire } from 'node:module';
+import path from 'path';
+import { createRequire } from 'module';
 
-const require = createRequire(import.meta.url);
+export const zkConfigPath = path.resolve(process.cwd(), 'contracts/managed/financial-proof');
+const managedContractPath = path.resolve(zkConfigPath, 'contract/index.js');
 
-const currentDir = path.dirname(new URL(import.meta.url).pathname);
-export const zkConfigPath = path.resolve(currentDir, 'managed', 'financial-proof');
+function loadManaged() {
+  try {
+    const req = createRequire(import.meta.url);
+    return req(managedContractPath);
+  } catch {
+    return eval('require')(managedContractPath);
+  }
+}
 
-const managedContractPath = path.resolve(zkConfigPath, 'contract', 'index.js');
-
-const managed = typeof window === 'undefined' ? require(managedContractPath) : {};
+const managed = typeof window === 'undefined' ? loadManaged() : {};
 
 export const Contract = managed.Contract;
 export const ledger = managed.ledger;
 export const pureCircuits = managed.pureCircuits;
 
-export const CompiledFinancialProofContract: any = Contract ? CompiledContract.make(
-  'FinancialProofContract',
-  Contract,
-).pipe(
-  CompiledContract.withVacantWitnesses,
-  CompiledContract.withCompiledFileAssets(zkConfigPath),
-) : null;
-
+export const CompiledFinancialProofContract: any = Contract
+  ? CompiledContract.make('FinancialProofContract', Contract).pipe(
+      CompiledContract.withVacantWitnesses,
+      CompiledContract.withCompiledFileAssets(zkConfigPath)
+    )
+  : null;

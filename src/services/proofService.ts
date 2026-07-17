@@ -3,10 +3,12 @@ import pino from 'pino';
 import { WebSocket } from 'ws';
 import { setNetworkId } from '@midnight-ntwrk/midnight-js-network-id';
 import { deployContract, submitCallTx } from '@midnight-ntwrk/midnight-js-contracts';
+import { CompiledContract } from '@midnight-ntwrk/midnight-js-protocol/compact-js';
 import type { EnvironmentConfiguration } from '@midnight-ntwrk/testkit-js';
 import { getConfig } from './config';
 import { MidnightWalletProvider, syncWallet } from './wallet';
 import { buildProviders } from './providers';
+import { CompiledFinancialProofContract, zkConfigPath } from '../../contracts/index';
 
 // Global WebSocket setup required for Node GraphQL subscriptions
 if (typeof globalThis.WebSocket === 'undefined') {
@@ -65,7 +67,6 @@ export async function generateMidnightProofs(
   let liveBlock = 1048590;
 
   try {
-    const { CompiledFinancialProofContract, zkConfigPath } = await import('../../contracts/index');
 
     const envConfig: EnvironmentConfiguration = {
       walletNetworkId: config.networkId,

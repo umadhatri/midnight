@@ -21,11 +21,13 @@ import {
   Search,
   Check,
   XCircle,
+  Wallet,
+  ExternalLink,
 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function DashboardPage() {
-  const { user, role, switchRole, openLoginModal } = useAuth();
+  const { user, role, switchRole, openLoginModal, walletAddress, session } = useAuth();
 
   const [parsedData, setParsedData] = useState<ParsedFinancialData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -36,7 +38,7 @@ export default function DashboardPage() {
   const [minRatioParam, setMinRatioParam] = useState(75);
   const [tableSearch, setTableSearch] = useState('');
 
-  // Terminal logs simulation state
+  // Terminal logs state
   const [logs, setLogs] = useState<string[]>([]);
   const [dispatching, setDispatching] = useState(false);
   const [dispatchedFilingId, setDispatchedFilingId] = useState<string | null>(null);
@@ -61,6 +63,13 @@ export default function DashboardPage() {
     setLogs([]);
 
     addLog('Initializing Midnight Compact Circuit Evaluator v0.23...');
+    addLog(`Target Network: Midnight Preprod (ID: ${session?.config?.networkId || 'preprod'})`);
+
+    if (walletAddress) {
+      addLog(`Connected 1AM Extension Unshielded Address: ${walletAddress}`);
+      addLog('Zero-Dust Fee Sponsorship Active via 1AM ProofStation (https://api-preprod.1am.xyz)...');
+    }
+
     addLog(`Loading private inputs: compliantAmount=${parsedData.compliantAmount}, totalAmount=${parsedData.totalAmount}`);
 
     setTimeout(() => {
@@ -82,6 +91,7 @@ export default function DashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           orgName: user?.organization || 'PayCorp Global Inc.',
+          walletAddress: walletAddress || null,
         }),
       });
 
@@ -91,7 +101,7 @@ export default function DashboardPage() {
         setIsGenerating(false);
         if (json.success) {
           setProofResult(json.proofResult);
-          addLog('Midnight network block commitment complete! Transaction verified.');
+          addLog('Midnight network block commitment complete! Zero-dust transaction signed and verified.');
         }
       }, 3400);
     } catch {
@@ -112,7 +122,9 @@ export default function DashboardPage() {
         body: JSON.stringify({
           action: 'dispatch',
           proofResult,
-          submittedBy: `${user?.name || 'Alice Vance'} (${user?.organization || 'PayCorp Global Inc.'})`,
+          submittedBy: walletAddress
+            ? `1AM Connected Wallet (${walletAddress.slice(0, 14)}...)`
+            : `${user?.name || 'Alice Vance'} (${user?.organization || 'PayCorp Global Inc.'})`,
           notes: notes || 'Monthly statutory zero-knowledge compliance proof filing',
         }),
       });
@@ -175,10 +187,48 @@ export default function DashboardPage() {
             onClick={openLoginModal}
             className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition"
           >
-            Switch Persona
+            {walletAddress ? '1AM Wallet Active' : 'Switch Persona'}
           </button>
         </div>
       </div>
+
+      {/* 1AM Wallet Active Banner */}
+      {walletAddress && (
+        <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-950/60 via-slate-900 to-teal-950/60 border-2 border-emerald-500/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4 animate-fadeIn">
+          <div className="flex items-center gap-4">
+            <div className="p-3 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shadow-inner shrink-0">
+              <Wallet className="w-7 h-7" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-extrabold text-white text-base">1AM Midnight Extension Connected</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold border border-emerald-500/30">
+                  Preprod Active
+                </span>
+              </div>
+              <p className="text-xs font-mono text-emerald-400 mt-1 truncate max-w-xl">
+                Address: {walletAddress}
+              </p>
+              <p className="text-[11px] text-slate-300 mt-0.5 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 inline shrink-0" />
+                <span>Zero-Dust Sponsored Fee Execution via 1AM Proof Station (<code className="text-emerald-300 font-mono">https://api-preprod.1am.xyz</code>)</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="https://1am.xyz/developers#quick-start"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 flex items-center gap-1.5 transition"
+            >
+              <span>1AM SDK Specs</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* Role Notice */}
       {role === 'regulator_auditor' && (
